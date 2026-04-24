@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SAYT_SAVDO | Startup saytlar yasash</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Light mode */
+        body.light-mode {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 100%);
+            color: #0c4a6e;
+        }
+
+        body.light-mode .portfolio-card,
+        body.light-mode .review-card,
+        body.light-mode .feedback-form,
+        body.light-mode .order-form,
+        body.light-mode .stat-card,
+        body.light-mode .team-card,
+        body.light-mode .faq-item {
+            background: white;
+            color: #1e293b;
+        }
+
+        body.light-mode header {
+            background: rgba(255,255,255,0.95);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(15,23,42,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: 0.3s;
+        }
+
+        body.light-mode header {
+            background: rgba(255,255,255,0.95);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo p {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #cbd5e1;
+            transition: 0.2s;
+        }
+        body.light-mode .nav-links a {
+            color: #1e293b;
+        }
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        .theme-toggle {
+            background: #1e293b;
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: #fbbf24;
+            width: 40px;
+            height: 40px;
+        }
+        body.light-mode .theme-toggle {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .btn-order {
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-order:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(56,189,248,0.4);
+        }
+
+        /* Hero with animated gradient */
+        .hero {
+            padding: 100px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -50%;
+            width: 200%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(56,189,248,0.1) 0%, transparent 70%);
+            animation: pulse 8s ease infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            position: relative;
+            z-index: 1;
+        }
+        .hero .highlight {
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .slogan-box {
+            background: rgba(56,189,248,0.15);
+            backdrop-filter: blur(10px);
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 30px 0;
+            border: 1px solid rgba(56,189,248,0.3);
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            text-align: center;
+            border-radius: 24px;
+            border: 1px solid rgba(56,189,248,0.2);
+            transition: 0.3s;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #38bdf8;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* Portfolio */
+        .section {
+            padding: 80px 0;
+        }
+        .section-title {
+            font-size: 2.3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-title i {
+            color: #38bdf8;
+            margin-right: 12px;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+        .portfolio-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: 0.4s;
+            border: 1px solid rgba(56,189,248,0.2);
+        }
+        .portfolio-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #38bdf8;
+            box-shadow: 0 25px 40px rgba(56,189,248,0.2);
+        }
+        .portfolio-img {
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+            transition: 0.5s;
+        }
+        .portfolio-card:hover .portfolio-img {
+            transform: scale(1.05);
+        }
+        .portfolio-info {
+            padding: 24px;
+        }
+
+        /* Team section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            margin-top: 40px;
+        }
+        .team-card {
+            text-align: center;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 35px 25px;
+            border-radius: 24px;
+            border: 1px solid rgba(56,189,248,0.2);
+            transition: 0.3s;
+        }
+        .team-card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+        .team-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.5rem;
+        }
+
+        /* FAQ */
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            margin-bottom: 16px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(56,189,248,0.2);
+        }
+        .faq-question {
+            padding: 20px 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+        .faq-answer {
+            padding: 0 24px 20px;
+            display: none;
+            color: #94a3b8;
+        }
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Quick contact buttons */
+        .quick-contact {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 99;
+        }
+        .quick-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .quick-btn:hover {
+            transform: scale(1.1);
+        }
+        .btn-tg {
+            background: #0088cc;
+            color: white;
+        }
+        .btn-gh {
+            background: #333;
+            color: white;
+        }
+
+        /* Forms */
+        .order-form, .feedback-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 28px;
+            border: 1px solid rgba(56,189,248,0.2);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid rgba(56,189,248,0.3);
+            border-radius: 20px;
+            background: rgba(0,0,0,0.3);
+            color: inherit;
+            font-family: inherit;
+        }
+        body.light-mode .form-group input,
+        body.light-mode .form-group select,
+        body.light-mode .form-group textarea {
+            background: white;
+            border-color: #cbd5e1;
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #020617;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 50px;
+        }
+        .footer-col a {
+            color: #94a3b8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            transition: 0.2s;
+        }
+        .footer-col a:hover {
+            color: #38bdf8;
+        }
+        .social-icons {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .social-icons a {
+            background: #1e293b;
+            width: 42px;
+            height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            transition: 0.3s;
+        }
+        .social-icons a:hover {
+            background: #38bdf8;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .navbar { flex-direction: column; }
+            .container { padding: 0 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <h1>SAYT_SAVDO</h1>
+                <p>startup | sayt yasash</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Bosh</a></li>
+                <li><a href="#portfolio">Namunalar</a></li>
+                <li><a href="#team">Jamoa</a></li>
+                <li><a href="#faq">Savollar</a></li>
+                <li><a href="#order">Buyurtma</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+            <button class="btn-order" onclick="location.href='#order'">Loyihani boshlash</button>
+        </div>
+    </div>
+</header>
+
+<!-- Quick Contact -->
+<div class="quick-contact">
+    <div class="quick-btn btn-tg" onclick="window.open('https://t.me/sayt_savdo_bot','_blank')">
+        <i class="fab fa-telegram"></i>
+    </div>
+    <div class="quick-btn btn-gh" onclick="window.open('https://github.com/shaxriyor-cpu','_blank')">
+        <i class="fab fa-github"></i>
+    </div>
+</div>
+
+<main>
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="slogan-box" data-aos="fade-down">
+                <i class="fas fa-quote-left"></i> Saytni biz yaratamiz, narxni siz qo‘yasiz
+            </div>
+            <h1 data-aos="fade-up">Biznesingizga <span class="highlight">kuchli sayt</span><br> yasab beramiz</h1>
+            
+            <!-- Stats -->
+            <div class="stats-grid" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-card">
+                    <div class="stat-number"><span class="counter" data-target="387">0</span>+</div>
+                    <div class="stat-label">Mamnun mijozlar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number"><span class="counter" data-target="124">0</span>+</div>
+                    <div class="stat-label">Yaratilgan saytlar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number"><span class="counter" data-target="98">0</span>%</div>
+                    <div class="stat-label">Mijozlar mamnuniyati</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number"><span class="counter" data-target="7">0</span></div>
+                    <div class="stat-label">Kunda tayyor</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-right"><i class="fas fa-laptop-code"></i> Biz yaratgan saytlar</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-card" data-aos="flip-left">
+                    <div class="portfolio-img" style="background-image: url('https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=500');"></div>
+                    <div class="portfolio-info">
+                        <h3><i class="fas fa-clock"></i> Luxury Watches</h3>
+                        <p>Hashamatli soatlar online do‘koni. Minimal va zamonaviy dizayn.</p>
+                    </div>
+                </div>
+                <div class="portfolio-card" data-aos="flip-left" data-aos-delay="100">
+                    <div class="portfolio-img" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500');"></div>
+                    <div class="portfolio-info">
+                        <h3><i class="fas fa-tshirt"></i> Family Shop</h3>
+                        <p>Oila uchun kiyim do‘koni. Filial tizimi bilan.</p>
+                    </div>
+                </div>
+                <div class="portfolio-card" data-aos="flip-left" data-aos-delay="200">
+                    <div class="portfolio-img" style="background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=500');"></div>
+                    <div class="portfolio-info">
+                        <h3><i class="fas fa-book"></i> Vintage Books</h3>
+                        <p>Kitob do‘koni. Vintage uslubda, musiqa bilan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team (O'zgartirilgan) -->
+    <section id="team" class="section" style="background: rgba(56,189,248,0.05);">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-right"><i class="fas fa-users"></i> Jamoa</h2>
+            <div class="team-grid">
+                <div class="team-card" data-aos="zoom-in">
+                    <div class="team-icon"><i class="fas fa-code"></i></div>
+                    <h3>Shaxriyor</h3>
+                    <p>Frontend Developer</p>
+                    <small>2.5 yil tajriba</small>
+                </div>
+                <div class="team-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="team-icon"><i class="fas fa-robot"></i></div>
+                    <h3>Deep Seek AI</h3>
+                    <p>UI/UX Designer</p>
+                    <small>Sun'iy intellekt asosida</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-right"><i class="fas fa-question-circle"></i> Tez-tez beriladigan savollar</h2>
+            <div class="faq-grid">
+                <div class="faq-item" data-aos="fade-up">
+                    <div class="faq-question">
+                        Sayt qancha vaqtda tayyor bo‘ladi?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Oddiy saytlar 3-5 kunda, murakkab online do‘konlar 7-10 kunda tayyor bo‘ladi.</div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="faq-question">
+                        Narx qanday belgilanadi?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Siz sayt tayyor bo‘lgach, o‘zingiz qancha to‘lashga tayyor ekanligingizni ayting. Biz sifatli mahsulotga ishonamiz.</div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="faq-question">
+                        Qanday saytlarni yasay olasiz?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Vizitka, online do‘kon, aksesuar do‘koni, biznes haqida ma'lumot sayti, blog, portfolio va boshqalar.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buyurtma formasi -->
+    <section id="order" class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-right"><i class="fas fa-clipboard-list"></i> Loyihangizni boshlang</h2>
+            <div class="order-form" data-aos="fade-up">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Ismingiz" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" placeholder="Telefon raqam" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="telegram" placeholder="Telegram username">
+                    </div>
+                    <div class="form-group">
+                        <select id="siteType">
+                            <option value="">Sayt turini tanlang</option>
+                            <option value="Vizitka sayt">Vizitka sayt</option>
+                            <option value="Online do‘kon">Online do‘kon</option>
+                            <option value="Aksesuar do‘koni">Aksesuar do‘koni</option>
+                            <option value="Biznes haqida ma'lumot">Biznes haqida ma'lumot</option>
+                            <option value="Boshqa">Boshqa</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="purpose" rows="4" placeholder="Sayt nima uchun kerak? (Online do‘kon, aksesuar sotish, biznes haqida ma'lumot va h.k.)"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="budget" placeholder="Taklif qilayotgan narx (o‘zingiz belgilaysiz)">
+                    </div>
+                    <button type="submit" class="submit-btn" id="submitBtn"><i class="fab fa-telegram"></i> Buyurtma berish</button>
+                </form>
+                <div id="formStatus" style="margin-top: 20px; text-align: center;"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>SAYT_SAVDO</h4>
+                <p>Saytni biz yaratamiz, narxni siz qo‘yasiz</p>
+                <div class="social-icons">
+                    <a href="https://instagram.com/sayt_savdo" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://t.me/sayt_savdo_bot" target="_blank"><i class="fab fa-telegram"></i></a>
+                    <a href="https://github.com/shaxriyor-cpu" target="_blank"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Aloqa</h4>
+                <a href="tel:+998950668875"><i class="fas fa-phone"></i> +998-95-066-88-75</a>
+                <a href="https://t.me/sayt_savdo_bot" target="_blank"><i class="fab fa-telegram"></i> @sayt_savdo_bot</a>
+                <a href="#"><i class="fas fa-envelope"></i> info@saytsavdo.uz</a>
+            </div>
+            <div class="footer-col">
+                <h4>Menyu</h4>
+                <a href="#home">Bosh sahifa</a>
+                <a href="#portfolio">Namunalar</a>
+                <a href="#team">Jamoa</a>
+                <a href="#faq">Savollar</a>
+                <a href="#order">Buyurtma</a>
+            </div>
+        </div>
+        <div class="footer-bottom" style="text-align: center; padding-top: 40px;">
+            <p>© 2025 SAYT_SAVDO — Startup loyihasi. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+
+    // Counter animation
+    const counters = document.querySelectorAll('.counter');
+    const speed = 200;
+    counters.forEach(counter => {
+        const updateCount = () => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            const count = parseInt(counter.innerText);
+            const increment = target / speed;
+            if (count < target) {
+                counter.innerText = Math.ceil(count + increment);
+                setTimeout(updateCount, 20);
+            } else {
+                counter.innerText = target;
+            }
+        };
+        updateCount();
+    });
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-item').forEach(item => {
+        item.querySelector('.faq-question').addEventListener('click', () => {
+            item.classList.toggle('active');
+        });
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('light-mode');
+        const icon = themeToggle.querySelector('i');
+        if (document.body.classList.contains('light-mode')) {
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        } else {
+            icon.classList.remove('fa-sun');
+            icon.classList.add('fa-moon');
+        }
+    });
+
+    // Telegram bot
+    const BOT_TOKEN = '8331973606:AAH6_Szr5DtIvTH74YcCKS1HxmeqCjeACvo';
+    const CHAT_ID = '7366795913';
+    
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusDiv = document.getElementById('formStatus');
+    
+    async function sendToTelegram(message) {
+        const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: CHAT_ID, text: message, parse_mode: 'HTML' })
+        });
+        return response.ok;
+    }
+    
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const telegram = document.getElementById('telegram').value.trim();
+        const siteType = document.getElementById('siteType').value;
+        const purpose = document.getElementById('purpose').value.trim();
+        const budget = document.getElementById('budget').value.trim();
+        
+        if (!name || !phone) {
+            statusDiv.innerHTML = '<span style="color:red;">Ism va telefon majburiy!</span>';
+            return;
+        }
+        
+        const msg = `🚀 <b>SAYT_SAVDO dan YANGI BUYURTMA</b>\n━━━━━━━━━━━━━━━━━━━━\n👤 <b>Ism:</b> ${name}\n📞 <b>Telefon:</b> ${phone}\n📱 <b>Telegram:</b> ${telegram || '-'}\n🌐 <b>Sayt turi:</b> ${siteType || 'Tanlanmagan'}\n🎯 <b>Maqsad:</b> ${purpose || '-'}\n💰 <b>Taklif narx:</b> ${budget || '-'}\n━━━━━━━━━━━━━━━━━━━━\n📢 <i>"Saytni biz yaratamiz, narxni siz qo‘yasiz"</i>`;
+        
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Yuborilmoqda...';
+        statusDiv.innerHTML = '<span style="color:#38bdf8;">⏳ Yuborilmoqda...</span>';
+        
+        try {
+            const ok = await sendToTelegram(msg);
+            if (ok) {
+                statusDiv.innerHTML = '<span style="color:#10b981;">✅ Buyurtma qabul qilindi! Tez orada bog‘lanamiz.</span>';
+                form.reset();
+            } else throw new Error();
+        } catch (err) {
+            statusDiv.innerHTML = '<span style="color:#ef4444;">Xatolik. Qaytadan urinib ko‘ring.</span>';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fab fa-telegram"></i> Buyurtma berish';
+        }
+    });
+    
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+</script>
+</body>
+</html>
